@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatApp - Global Chat Rooms</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Profile Modal -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <h2>Welcome to ChatApp</h2>
+            <p>Create your profile to start chatting</p>
+            <form id="profile-form">
+                <div class="form-group">
+                    <label for="name-input">Name</label>
+                    <input type="text" id="name-input" placeholder="Enter your name" maxlength="30">
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="gender-options">
+                        <label class="radio-label">
+                            <input type="radio" name="gender" value="male"> Male
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="gender" value="female"> Female
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="gender" value="other"> Other
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="country-select">Country</label>
+                    <select id="country-select">
+                        <option value="">Select Country</option>
+                        <option value="Bangladesh">Bangladesh</option>
+                        <option value="India">India</option>
+                        <option value="Pakistan">Pakistan</option>
+                        <option value="USA">USA</option>
+                        <option value="UK">United Kingdom</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Germany">Germany</option>
+                        <option value="France">France</option>
+                        <option value="Japan">Japan</option>
+                        <option value="Brazil">Brazil</option>
+                        <option value="Saudi Arabia">Saudi Arabia</option>
+                        <option value="UAE">UAE</option>
+                        <option value="Malaysia">Malaysia</option>
+                        <option value="Indonesia">Indonesia</option>
+                        <option value="Turkey">Turkey</option>
+                        <option value="Egypt">Egypt</option>
+                        <option value="South Korea">South Korea</option>
+                        <option value="Nigeria">Nigeria</option>
+                        <option value="South Africa">South Africa</option>
+                        <option value="Italy">Italy</option>
+                        <option value="Spain">Spain</option>
+                        <option value="Russia">Russia</option>
+                        <option value="Mexico">Mexico</option>
+                        <option value="Philippines">Philippines</option>
+                        <option value="Nepal">Nepal</option>
+                        <option value="Sri Lanka">Sri Lanka</option>
+                        <option value="Myanmar">Myanmar</option>
+                        <option value="Thailand">Thailand</option>
+                        <option value="Vietnam">Vietnam</option>
+                    </select>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">Start Chatting</button>
+                    <button type="button" id="skip-btn" class="btn-secondary">Skip</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Chat Interface -->
+    <div id="chat-app" class="hidden">
+        <!-- Sidebar -->
+        <div id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>Chat Groups</h3>
+                <input type="text" id="group-search" placeholder="Search groups...">
+            </div>
+            <div id="group-list" class="group-list"></div>
+            <div class="sidebar-footer">
+                <div id="user-info" class="user-info"></div>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <!-- Top Bar -->
+            <div class="chat-header">
+                <button id="menu-toggle" class="menu-toggle">&#9776;</button>
+                <div class="header-info">
+                    <h3 id="current-group-name">World Chat</h3>
+                    <span id="online-count" class="online-count">0 online</span>
+                </div>
+                <div class="gender-tabs">
+                    <button class="tab active" data-filter="all">All</button>
+                    <button class="tab" data-filter="male">Male</button>
+                    <button class="tab" data-filter="female">Female</button>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div id="messages" class="messages"></div>
+
+            <!-- Input Area -->
+            <div class="chat-input">
+                <input type="text" id="message-input" placeholder="Type a message..." maxlength="1000">
+                <button id="send-btn">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

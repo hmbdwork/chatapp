@@ -1,0 +1,119 @@
+{
+  "categories": [
+    {
+      "name": "World",
+      "type": "global",
+      "groups": [
+        { "id": "world", "name": "🌍 World Chat" }
+      ]
+    },
+    {
+      "name": "Countries",
+      "type": "country",
+      "groups": [
+        { "id": "country-bangladesh", "name": "🇧🇩 Bangladesh" },
+        { "id": "country-india", "name": "🇮🇳 India" },
+        { "id": "country-pakistan", "name": "🇵🇰 Pakistan" },
+        { "id": "country-usa", "name": "🇺🇸 USA" },
+        { "id": "country-uk", "name": "🇬🇧 United Kingdom" },
+        { "id": "country-canada", "name": "🇨🇦 Canada" },
+        { "id": "country-australia", "name": "🇦🇺 Australia" },
+        { "id": "country-germany", "name": "🇩🇪 Germany" },
+        { "id": "country-france", "name": "🇫🇷 France" },
+        { "id": "country-japan", "name": "🇯🇵 Japan" },
+        { "id": "country-brazil", "name": "🇧🇷 Brazil" },
+        { "id": "country-saudi-arabia", "name": "🇸🇦 Saudi Arabia" },
+        { "id": "country-uae", "name": "🇦🇪 UAE" },
+        { "id": "country-malaysia", "name": "🇲🇾 Malaysia" },
+        { "id": "country-indonesia", "name": "🇮🇩 Indonesia" },
+        { "id": "country-turkey", "name": "🇹🇷 Turkey" },
+        { "id": "country-egypt", "name": "🇪🇬 Egypt" },
+        { "id": "country-south-korea", "name": "🇰🇷 South Korea" },
+        { "id": "country-nigeria", "name": "🇳🇬 Nigeria" },
+        { "id": "country-south-africa", "name": "🇿🇦 South Africa" },
+        { "id": "country-italy", "name": "🇮🇹 Italy" },
+        { "id": "country-spain", "name": "🇪🇸 Spain" },
+        { "id": "country-russia", "name": "🇷🇺 Russia" },
+        { "id": "country-mexico", "name": "🇲🇽 Mexico" },
+        { "id": "country-philippines", "name": "🇵🇭 Philippines" },
+        { "id": "country-nepal", "name": "🇳🇵 Nepal" },
+        { "id": "country-sri-lanka", "name": "🇱🇰 Sri Lanka" },
+        { "id": "country-myanmar", "name": "🇲🇲 Myanmar" },
+        { "id": "country-thailand", "name": "🇹🇭 Thailand" },
+        { "id": "country-vietnam", "name": "🇻🇳 Vietnam" }
+      ]
+    },
+    {
+      "name": "Cities - Bangladesh",
+      "type": "city",
+      "country": "Bangladesh",
+      "groups": [
+        { "id": "city-dhaka", "name": "Dhaka" },
+        { "id": "city-chittagong", "name": "Chittagong" },
+        { "id": "city-sylhet", "name": "Sylhet" },
+        { "id": "city-rajshahi", "name": "Rajshahi" },
+        { "id": "city-khulna", "name": "Khulna" },
+        { "id": "city-barishal", "name": "Barishal" },
+        { "id": "city-rangpur", "name": "Rangpur" },
+        { "id": "city-mymensingh", "name": "Mymensingh" },
+        { "id": "city-comilla", "name": "Comilla" },
+        { "id": "city-gazipur", "name": "Gazipur" }
+      ]
+    },
+    {
+      "name": "Cities - India",
+      "type": "city",
+      "country": "India",
+      "groups": [
+        { "id": "city-mumbai", "name": "Mumbai" },
+        { "id": "city-delhi", "name": "Delhi" },
+        { "id": "city-bangalore", "name": "Bangalore" },
+        { "id": "city-hyderabad", "name": "Hyderabad" },
+        { "id": "city-chennai", "name": "Chennai" },
+        { "id": "city-kolkata", "name": "Kolkata" },
+        { "id": "city-pune", "name": "Pune" },
+        { "id": "city-ahmedabad", "name": "Ahmedabad" },
+        { "id": "city-lucknow", "name": "Lucknow" },
+        { "id": "city-jaipur", "name": "Jaipur" }
+      ]
+    },
+    {
+      "name": "Cities - Pakistan",
+      "type": "city",
+      "country": "Pakistan",
+      "groups": [
+        { "id": "city-karachi", "name": "Karachi" },
+        { "id": "city-lahore", "name": "Lahore" },
+        { "id": "city-islamabad", "name": "Islamabad" },
+        { "id": "city-rawalpindi", "name": "Rawalpindi" },
+        { "id": "city-faisalabad", "name": "Faisalabad" },
+        { "id": "city-peshawar", "name": "Peshawar" }
+      ]
+    },
+    {
+      "name": "Cities - USA",
+      "type": "city",
+      "country": "USA",
+      "groups": [
+        { "id": "city-new-york", "name": "New York" },
+        { "id": "city-los-angeles", "name": "Los Angeles" },
+        { "id": "city-chicago", "name": "Chicago" },
+        { "id": "city-houston", "name": "Houston" },
+        { "id": "city-miami", "name": "Miami" },
+        { "id": "city-san-francisco", "name": "San Francisco" }
+      ]
+    },
+    {
+      "name": "Cities - UK",
+      "type": "city",
+      "country": "UK",
+      "groups": [
+        { "id": "city-london", "name": "London" },
+        { "id": "city-manchester", "name": "Manchester" },
+        { "id": "city-birmingham", "name": "Birmingham" },
+        { "id": "city-leeds", "name": "Leeds" },
+        { "id": "city-glasgow", "name": "Glasgow" }
+      ]
+    }
+  ]
+}
