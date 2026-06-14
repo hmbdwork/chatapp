@@ -2,10 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
-const mongoose = require('mongoose');
 const path = require('path');
-const Message = require('./models/Message');
-const User = require('./models/User');
 const groups = require('./data/groups.json');
 
 const app = express();
@@ -15,11 +12,61 @@ const io = new Server(server, {
 });
 
 const PORT = process.env.PORT || 3000;
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/chatapp';
+const MONGODB_URI = process.env.MONGODB_URI;
 
-mongoose.connect(MONGODB_URI)
-  .then(() => console.log('MongoDB connected'))
-  .catch(err => console.error('MongoDB connection error:', err));
+let db = null;
+let Message = null;
+
+const memoryStore = new Map();
+const MAX_MESSAGES = 100;
+
+function getMemoryMessages(group) {
+  if (!memoryStore.has(group)) memoryStore.set(group, []);
+  return memoryStore.get(group);
+}
+
+function addMemoryMessage(msg) {
+  const messages = getMemoryMessages(msg.group);
+  msg._id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  messages.push(msg);
+  if (messages.length > MAX_MESSAGES) messages.shift();
+  return msg;
+}
+
+async function connectDB() {
+  if (!MONGODB_URI) {
+    console.log('No MONGODB_URI set - using in-memory storage');
+    return;
+  }
+  try {
+    const mongoose = require('mongoose');
+    await mongoose.connect(MONGODB_URI);
+    Message = require('./models/Message');
+    db = mongoose;
+    console.log('MongoDB connected');
+  } catch (err) {
+    console.log('MongoDB connection failed - using in-memory storage:', err.message);
+  }
+}
+
+async function getMessages(group, limit = 50) {
+  if (db && Message) {
+    const msgs = await Message.find({ group }).sort({ timestamp: -1 }).limit(limit).lean();
+    return msgs.reverse();
+  }
+  return getMemoryMessages(group).slice(-limit);
+}
+
+async function saveMessage(msgData) {
+  if (db && Message) {
+    const saved = await new Message(msgData).save();
+    return { _id: saved._id, text: saved.text, senderName: saved.senderName, senderGender: saved.senderGender, group: saved.group, timestamp: saved.timestamp };
+  }
+  msgData.timestamp = new Date();
+  return addMemoryMessage(msgData);
+}
+
+connectDB();
 
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -29,11 +76,8 @@ app.get('/api/groups', (req, res) => {
 
 app.get('/api/messages/:group', async (req, res) => {
   try {
-    const messages = await Message.find({ group: req.params.group })
-      .sort({ timestamp: -1 })
-      .limit(50)
-      .lean();
-    res.json(messages.reverse());
+    const messages = await getMessages(req.params.group);
+    res.json(messages);
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch messages' });
   }
@@ -42,9 +86,7 @@ app.get('/api/messages/:group', async (req, res) => {
 const onlineUsers = new Map();
 
 io.on('connection', (socket) => {
-  console.log('User connected:', socket.id);
-
-  socket.on('register', async (userData) => {
+  socket.on('register', (userData) => {
     const user = {
       name: userData.name || 'Anonymous',
       gender: userData.gender || 'other',
@@ -53,17 +95,6 @@ io.on('connection', (socket) => {
       currentGroup: 'world'
     };
     onlineUsers.set(socket.id, user);
-
-    try {
-      await User.findOneAndUpdate(
-        { socketId: socket.id },
-        user,
-        { upsert: true, new: true }
-      );
-    } catch (err) {
-      console.error('Error saving user:', err);
-    }
-
     socket.join('world');
     io.to('world').emit('user-count', getRoomCount('world'));
   });
@@ -83,11 +114,8 @@ io.on('connection', (socket) => {
     io.to(groupId).emit('user-count', getRoomCount(groupId));
 
     try {
-      const messages = await Message.find({ group: groupId })
-        .sort({ timestamp: -1 })
-        .limit(50)
-        .lean();
-      socket.emit('message-history', messages.reverse());
+      const messages = await getMessages(groupId);
+      socket.emit('message-history', messages);
     } catch (err) {
       socket.emit('message-history', []);
     }
@@ -100,7 +128,7 @@ io.on('connection', (socket) => {
     const text = (data.text || '').trim();
     if (!text || text.length > 1000) return;
 
-    const message = {
+    const msgData = {
       text,
       senderName: user.name,
       senderGender: user.gender,
@@ -109,32 +137,19 @@ io.on('connection', (socket) => {
     };
 
     try {
-      const saved = await new Message(message).save();
-      io.to(user.currentGroup).emit('new-message', {
-        _id: saved._id,
-        text: saved.text,
-        senderName: saved.senderName,
-        senderGender: saved.senderGender,
-        group: saved.group,
-        timestamp: saved.timestamp
-      });
+      const saved = await saveMessage(msgData);
+      io.to(user.currentGroup).emit('new-message', saved);
     } catch (err) {
       console.error('Error saving message:', err);
     }
   });
 
-  socket.on('disconnect', async () => {
+  socket.on('disconnect', () => {
     const user = onlineUsers.get(socket.id);
     if (user && user.currentGroup) {
       io.to(user.currentGroup).emit('user-count', getRoomCount(user.currentGroup) - 1);
     }
     onlineUsers.delete(socket.id);
-
-    try {
-      await User.deleteOne({ socketId: socket.id });
-    } catch (err) {
-      console.error('Error removing user:', err);
-    }
   });
 });
 
